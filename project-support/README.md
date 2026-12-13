@@ -74,9 +74,15 @@ The database settings in this file are `DATABASE`, `SERVER`, `USERNAME`, `PASSWD
 
 ### Database
 
-This checkout includes `project-support/schema.sql`, an older baseline with 12 table definitions and no seed data. It is not a complete schema for the current application. For example, the models also reference customer addresses, delivery locations, inventory reservations and movements, cart quantity lots, order/cart allocations, storefront content and admin audit logs. Account queries require `delish_users.session_version`, which the baseline does not define.
+`project-support/schema.sql` defines the current application's 22 tables, including saved addresses, delivery locations, inventory holds and movements, checkout/cart allocations, storefront content, local review fixtures, shared rate-limit buckets and admin audit logs. It also retains the legacy email-log table. No products, delivery zones, users or preview reviews are seeded.
 
-A compatible database from the existing deployment, or separately maintained schema updates, is required before the app can run fully. This checkout has no complete current schema, migration runner, or database seed command. Importing the baseline alone will leave database-dependent requests failing.
+Create an empty MySQL database, then import the schema using your database account:
+
+```sh
+mysql -h 127.0.0.1 -P 3306 -u YOUR_USERNAME -p YOUR_DATABASE < project-support/schema.sql
+```
+
+This is a fresh-install schema, not an upgrade migration. For an existing database, back it up and prepare a separate migration; do not re-import this file over existing tables. Populate catalogue and delivery settings before testing checkout. Numbered delivery zones use unique numbers from 1 to 10; locations belong to those zones. The schema does not seed the deployment's zone names, fees or locations.
 
 There are no default login credentials. The administrator provisioning service is in `app/Services/AdminProvisioner.php`, but this checkout does not include a provisioning command or setup page. Public registration creates customer accounts only.
 
@@ -150,7 +156,13 @@ To check PHP syntax:
 find app config public project-support -name '*.php' -exec php -l {} \;
 ```
 
-This checkout does not include an automated test suite, Docker configuration, or package-manager scripts. The syntax command checks parsing only; it does not validate database compatibility or application behavior.
+The syntax command checks parsing only. To verify schema import and core database constraints in a disposable MySQL 8.0.40 Docker container:
+
+```sh
+python3 project-support/tests/schema.py
+```
+
+This check requires Docker and the `mysql:8.0.40` image (Docker downloads it if absent). It imports all tables, checks application SQL table coverage, exercises representative writes, and verifies checkout uniqueness, accepted-payment uniqueness, totals and cart-lot deletion behavior. It removes its own container and anonymous volumes afterward, exposes no host ports, and does not use your private database configuration. It does not test the full HTTP application or contact Paystack. There is no application Docker Compose setup or package-manager script.
 
 With a compatible test database and configuration, use browser checks for the main flows. Payment testing also requires matching Paystack test credentials and callback/webhook configuration.
 
