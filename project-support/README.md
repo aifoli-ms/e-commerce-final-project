@@ -156,13 +156,7 @@ To check PHP syntax:
 find app config public project-support -name '*.php' -exec php -l {} \;
 ```
 
-The syntax command checks parsing only. To verify schema import and core database constraints in a disposable MySQL 8.0.40 Docker container:
-
-```sh
-python3 project-support/tests/schema.py
-```
-
-This check requires Docker and the `mysql:8.0.40` image (Docker downloads it if absent). It imports all tables, checks application SQL table coverage, exercises representative writes, and verifies checkout uniqueness, accepted-payment uniqueness, totals and cart-lot deletion behavior. It removes its own container and anonymous volumes afterward, exposes no host ports, and does not use your private database configuration. It does not test the full HTTP application or contact Paystack. There is no application Docker Compose setup or package-manager script.
+The syntax command checks parsing only.
 
 With a compatible test database and configuration, use browser checks for the main flows. Payment testing also requires matching Paystack test credentials and callback/webhook configuration.
 
