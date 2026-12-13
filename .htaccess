@@ -1,0 +1,5 @@
+# Protect private application files when the project is uploaded to a shared host.
+Options -Indexes -MultiViews
+RewriteEngine On
+# On shared hosting, keep the application and credentials outside the served paths.
+RewriteRule ^(?!public(?:/|$)) - [F,L,NC]

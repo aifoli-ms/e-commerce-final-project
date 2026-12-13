@@ -1,0 +1,9 @@
+# Keep private credentials, local environment values, dependencies, and runtime files out of version control.
+.env
+.env.*
+!.env.example
+/vendor/
+.DS_Store
+
+
+/db_cred.php
