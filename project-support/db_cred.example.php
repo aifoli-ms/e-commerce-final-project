@@ -18,7 +18,7 @@ declare(strict_types=1);
 define('LOCAL_REVIEW_PREVIEWS', '1');
 define('PAYSTACK_MODE', 'test');
 define('PAYSTACK_SECRET_KEY', '');
-define('PAYSTACK_CHANNELS', 'mobile_money');
+define('PAYSTACK_CHANNELS', 'mobile_money,card');
 define('DATABASE', 'YOUR_DATABASE');
 define('SERVER', 'localhost');
 define('USERNAME', 'YOUR_USERNAME');

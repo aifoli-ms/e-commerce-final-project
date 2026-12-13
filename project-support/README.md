@@ -105,7 +105,7 @@ Configure these settings in private server configuration:
 | `APP_URL` | Full storefront URL, including the subfolder when applicable |
 | `PAYSTACK_MODE` | `test` or `live` |
 | `PAYSTACK_SECRET_KEY` | Secret key matching the selected mode |
-| `PAYSTACK_CHANNELS` | `mobile_money`, `card`, or both separated by a comma |
+| `PAYSTACK_CHANNELS` | `mobile_money,card` enables both Mobile Money and cards (the example configuration uses both) |
 | `STOCK_RESERVATION_MINUTES` | Payment stock hold duration, 5–120 minutes; defaults to 30 |
 | `PAYSTACK_WEBHOOK_SECRET` | Optional `whsec_…` key; enables timestamped signature verification instead of the default secret-key HMAC |
 
